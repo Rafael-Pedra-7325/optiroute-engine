@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pytest_cache/
+*.egg-info/
+.coverage
+
+# Frontend / Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+backend/static/
+*.tsbuildinfo
+
+# Ambiente e Sistema
+.env
+.env.local
+.DS_Store
+Thumbs.db

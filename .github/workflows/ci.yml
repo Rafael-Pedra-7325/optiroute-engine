@@ -1,0 +1,63 @@
+name: CI - OptiRoute Engine
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  backend-tests:
+    name: Testes Matemáticos & FastAPI (Python)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Instalar dependências
+        run: pip install -r backend/requirements.txt
+
+      - name: Rodar testes (Dijkstra, Programação Linear, Monte Carlo e API)
+        run: pytest backend/tests -v
+
+  frontend-build:
+    name: TypeCheck & Build (React + TypeScript)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instalar pacotes
+        run: npm install
+
+      - name: Validar tipagem TypeScript
+        run: npm run typecheck
+
+      - name: Gerar build de produção
+        run: npm run build
+
+  docker-image:
+    name: Validar Imagem Docker
+    runs-on: ubuntu-latest
+    needs: [backend-tests, frontend-build]
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Testar build do Dockerfile multi-stage
+        run: docker build -t optiroute-engine:ci .

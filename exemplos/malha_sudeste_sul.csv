@@ -1,0 +1,26 @@
+secao,id,nome,tipo,capacidade,demanda,prazo_max_horas,variacao_demanda_pct,origem,destino,custo_unitario,tempo_horas,capacidade_rota,mao_dupla
+NO,CD-SP,CD Campinas (SP),cd,620,0,48,15,,,,,,
+NO,CD-MG,CD Betim (MG),cd,540,0,48,15,,,,,,
+NO,CD-RJ,CD Volta Redonda (RJ),cd,480,0,48,15,,,,,,
+NO,HUB-VALE,Hub S. J. Campos (SP),hub,0,0,48,15,,,,,,
+NO,HUB-PR,Hub Curitiba (PR),hub,0,0,48,15,,,,,,
+NO,CLI-SAN,Porto de Santos (SP),cliente,0,360,12,18,,,,,,
+NO,CLI-VIT,Terminal Vitória (ES),cliente,0,310,18,14,,,,,,
+NO,CLI-JOI,Polo Joinville (SC),cliente,0,340,20,15,,,,,,
+NO,CLI-POA,Polo Rio Grande / POA (RS),cliente,0,380,28,19,,,,,,
+ROTA,R1,,,,,,,CD-SP,CLI-POA,268,30,450,nao
+ROTA,R2,,,,,,,CD-SP,CLI-JOI,188,15,400,nao
+ROTA,R3,,,,,,,CD-SP,CLI-SAN,86,5.5,260,nao
+ROTA,R4,,,,,,,CD-MG,CLI-SAN,215,14.5,400,nao
+ROTA,R5,,,,,,,CD-MG,CLI-VIT,134,13.5,360,nao
+ROTA,R6,,,,,,,CD-MG,CLI-POA,310,33,350,nao
+ROTA,R7,,,,,,,CD-RJ,CLI-VIT,142,12,320,nao
+ROTA,R8,,,,,,,CD-RJ,CLI-SAN,176,11.5,300,nao
+ROTA,R9,,,,,,,CD-SP,HUB-PR,74,8,550,nao
+ROTA,R10,,,,,,,CD-MG,HUB-VALE,88,7,420,nao
+ROTA,R11,,,,,,,CD-RJ,HUB-VALE,58,4.5,420,nao
+ROTA,R12,,,,,,,CD-RJ,HUB-PR,112,12.5,340,nao
+ROTA,R13,,,,,,,HUB-VALE,CLI-SAN,54,4.5,420,nao
+ROTA,R14,,,,,,,HUB-VALE,HUB-PR,68,7.5,360,nao
+ROTA,R15,,,,,,,HUB-PR,CLI-JOI,48,4,460,nao
+ROTA,R16,,,,,,,HUB-PR,CLI-POA,98,13.5,460,nao
