@@ -140,3 +140,12 @@ if DIR_ATIVO is not None:
         ):
             return FileResponse(str(arquivo_candidato))
         return FileResponse(str(DIR_ATIVO / "index.html"))
+else:
+
+    @app.get("/")
+    def raiz_api() -> dict[str, str]:
+        return {
+            "servico": "OptiRoute Engine",
+            "status": "online",
+            "documentacao": "/docs",
+        }
